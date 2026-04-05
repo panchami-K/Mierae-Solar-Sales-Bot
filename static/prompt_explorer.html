@@ -1,0 +1,707 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mierae Solar — Phase 1 System Prompt</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Sora:wght@300;400;600;700&display=swap');
+
+  :root {
+    --sun: #F59E0B;
+    --sun-light: #FEF3C7;
+    --sun-dark: #92400E;
+    --green: #10B981;
+    --green-light: #D1FAE5;
+    --bg: #0F1117;
+    --surface: #1A1D27;
+    --surface2: #232636;
+    --border: rgba(255,255,255,0.08);
+    --text: #F1F5F9;
+    --muted: #94A3B8;
+    --accent: #F59E0B;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Sora', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    padding: 0;
+  }
+
+  /* Header */
+  .header {
+    background: linear-gradient(135deg, #1A1D27 0%, #0F1117 100%);
+    border-bottom: 1px solid var(--border);
+    padding: 28px 40px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  .logo {
+    width: 40px; height: 40px;
+    background: var(--sun);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 20px;
+    box-shadow: 0 0 24px rgba(245,158,11,0.4);
+  }
+  .header-text h1 { font-size: 18px; font-weight: 700; color: var(--text); }
+  .header-text p { font-size: 12px; color: var(--muted); margin-top: 2px; font-family: 'DM Mono', monospace; }
+  .phase-badge {
+    margin-left: auto;
+    background: var(--sun);
+    color: #000;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-family: 'DM Mono', monospace;
+    letter-spacing: 0.05em;
+  }
+
+  /* Main layout */
+  .main { display: flex; height: calc(100vh - 81px); }
+
+  /* Sidebar */
+  .sidebar {
+    width: 260px;
+    background: var(--surface);
+    border-right: 1px solid var(--border);
+    padding: 20px 0;
+    overflow-y: auto;
+    flex-shrink: 0;
+  }
+  .sidebar-label {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    color: var(--muted);
+    padding: 0 20px 10px;
+    text-transform: uppercase;
+    font-family: 'DM Mono', monospace;
+  }
+  .nav-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 20px;
+    cursor: pointer;
+    transition: all 0.15s;
+    border-left: 3px solid transparent;
+    font-size: 13px;
+    color: var(--muted);
+  }
+  .nav-item:hover { background: var(--surface2); color: var(--text); }
+  .nav-item.active {
+    background: rgba(245,158,11,0.08);
+    border-left-color: var(--sun);
+    color: var(--sun);
+  }
+  .nav-dot {
+    width: 7px; height: 7px;
+    border-radius: 50%;
+    background: currentColor;
+    flex-shrink: 0;
+  }
+
+  /* Content */
+  .content {
+    flex: 1;
+    overflow-y: auto;
+    padding: 40px;
+  }
+
+  /* Sections */
+  .section { display: none; }
+  .section.active { display: block; }
+
+  .section-header {
+    margin-bottom: 28px;
+  }
+  .section-header h2 {
+    font-size: 22px;
+    font-weight: 700;
+    margin-bottom: 6px;
+  }
+  .section-header p {
+    font-size: 14px;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+
+  /* Cards */
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 24px;
+    margin-bottom: 16px;
+  }
+  .card-title {
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--sun);
+    margin-bottom: 14px;
+    font-family: 'DM Mono', monospace;
+  }
+
+  /* Stats row */
+  .stats-row {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    margin-bottom: 24px;
+  }
+  .stat-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 18px;
+    text-align: center;
+  }
+  .stat-value {
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--sun);
+    font-family: 'DM Mono', monospace;
+  }
+  .stat-label { font-size: 11px; color: var(--muted); margin-top: 4px; }
+
+  /* Code block */
+  .code-block {
+    background: #0A0C12;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 20px;
+    font-family: 'DM Mono', monospace;
+    font-size: 12.5px;
+    line-height: 1.8;
+    color: #CBD5E1;
+    position: relative;
+    white-space: pre-wrap;
+    word-break: break-word;
+    max-height: 380px;
+    overflow-y: auto;
+  }
+  .copy-btn {
+    position: absolute;
+    top: 12px; right: 12px;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    color: var(--muted);
+    font-size: 11px;
+    padding: 5px 12px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-family: 'DM Mono', monospace;
+    transition: all 0.2s;
+  }
+  .copy-btn:hover { background: var(--sun); color: #000; border-color: var(--sun); }
+  .copy-btn.copied { background: var(--green); color: #fff; border-color: var(--green); }
+
+  /* Language pills */
+  .lang-row { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 16px; }
+  .lang-pill {
+    padding: 6px 16px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    border: 1.5px solid var(--border);
+    color: var(--muted);
+    transition: all 0.2s;
+    font-family: 'DM Mono', monospace;
+  }
+  .lang-pill.active { background: var(--sun); color: #000; border-color: var(--sun); }
+
+  /* Flow steps */
+  .flow-step {
+    display: flex;
+    gap: 16px;
+    margin-bottom: 20px;
+    align-items: flex-start;
+  }
+  .step-num {
+    width: 32px; height: 32px;
+    border-radius: 50%;
+    background: rgba(245,158,11,0.12);
+    border: 1.5px solid var(--sun);
+    color: var(--sun);
+    font-size: 13px;
+    font-weight: 700;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    font-family: 'DM Mono', monospace;
+  }
+  .step-body h3 { font-size: 14px; font-weight: 600; margin-bottom: 4px; }
+  .step-body p { font-size: 13px; color: var(--muted); line-height: 1.6; }
+  .step-tag {
+    display: inline-block;
+    font-size: 10px;
+    padding: 2px 8px;
+    border-radius: 4px;
+    margin-top: 6px;
+    font-family: 'DM Mono', monospace;
+    font-weight: 600;
+  }
+  .tag-hot { background: rgba(239,68,68,0.15); color: #F87171; }
+  .tag-warm { background: rgba(245,158,11,0.15); color: var(--sun); }
+  .tag-close { background: rgba(16,185,129,0.15); color: var(--green); }
+
+  /* Objection cards */
+  .obj-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .obj-card {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 16px;
+  }
+  .obj-q { font-size: 12px; color: #F87171; margin-bottom: 8px; font-style: italic; }
+  .obj-a { font-size: 12px; color: var(--muted); line-height: 1.6; }
+
+  /* Knowledge table */
+  table { width: 100%; border-collapse: collapse; }
+  th {
+    font-size: 11px;
+    font-family: 'DM Mono', monospace;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+    padding: 10px 14px;
+    text-align: left;
+    border-bottom: 1px solid var(--border);
+  }
+  td {
+    padding: 12px 14px;
+    font-size: 13px;
+    border-bottom: 1px solid rgba(255,255,255,0.04);
+    color: var(--text);
+  }
+  td:first-child { color: var(--muted); font-family: 'DM Mono', monospace; font-size: 12px; }
+  td:last-child { color: var(--sun); font-weight: 600; font-family: 'DM Mono', monospace; }
+  tr:hover td { background: rgba(245,158,11,0.03); }
+
+  /* System size calculator */
+  .calc-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-top: 16px; }
+  .calc-card {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 14px;
+    text-align: center;
+  }
+  .calc-bill { font-size: 11px; color: var(--muted); margin-bottom: 6px; }
+  .calc-size { font-size: 20px; font-weight: 700; color: var(--sun); font-family: 'DM Mono', monospace; }
+  .calc-unit { font-size: 10px; color: var(--muted); }
+
+  /* Prompt preview */
+  .highlight-kw { color: #F59E0B; }
+  .highlight-str { color: #86EFAC; }
+  .highlight-comment { color: #64748B; }
+
+  /* Rules list */
+  .rule-item {
+    display: flex; gap: 12px; align-items: flex-start;
+    padding: 12px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.04);
+  }
+  .rule-icon {
+    width: 20px; height: 20px;
+    border-radius: 50%;
+    background: rgba(239,68,68,0.15);
+    color: #F87171;
+    font-size: 11px;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+  .rule-text { font-size: 13px; color: var(--text); line-height: 1.5; }
+
+  .full-prompt-area {
+    background: #0A0C12;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 24px;
+    font-family: 'DM Mono', monospace;
+    font-size: 12px;
+    line-height: 1.9;
+    color: #CBD5E1;
+    white-space: pre-wrap;
+    word-break: break-word;
+    position: relative;
+  }
+
+  ::-webkit-scrollbar { width: 5px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="logo">☀️</div>
+  <div class="header-text">
+    <h1>Mierae Solar Sales Bot</h1>
+    <p>System Prompt Builder — Phase 1 of 7</p>
+  </div>
+  <div class="phase-badge">PHASE 1 / 7</div>
+</div>
+
+<div class="main">
+  <!-- Sidebar -->
+  <div class="sidebar">
+    <div class="sidebar-label">Sections</div>
+    <div class="nav-item active" onclick="show('overview')"><span class="nav-dot"></span> Overview</div>
+    <div class="nav-item" onclick="show('knowledge')"><span class="nav-dot"></span> Knowledge Base</div>
+    <div class="nav-item" onclick="show('flow')"><span class="nav-dot"></span> Conversation Flow</div>
+    <div class="nav-item" onclick="show('objections')"><span class="nav-dot"></span> Objection Handling</div>
+    <div class="nav-item" onclick="show('languages')"><span class="nav-dot"></span> Language Rules</div>
+    <div class="nav-item" onclick="show('rules')"><span class="nav-dot"></span> Hard Rules</div>
+    <div class="nav-item" onclick="show('prompt')"><span class="nav-dot"></span> Full Prompt (Copy)</div>
+  </div>
+
+  <!-- Content -->
+  <div class="content">
+
+    <!-- OVERVIEW -->
+    <div class="section active" id="s-overview">
+      <div class="section-header">
+        <h2>Phase 1 — System Prompt Overview</h2>
+        <p>The brain of your sales bot. This goes into the <code style="background:var(--surface2);padding:2px 6px;border-radius:4px;font-size:12px;font-family:'DM Mono',monospace">system</code> role of every API call.</p>
+      </div>
+      <div class="stats-row">
+        <div class="stat-card"><div class="stat-value">6</div><div class="stat-label">Conversation stages</div></div>
+        <div class="stat-card"><div class="stat-value">3</div><div class="stat-label">Languages supported</div></div>
+        <div class="stat-card"><div class="stat-value">₹78K</div><div class="stat-label">Max subsidy known</div></div>
+        <div class="stat-card"><div class="stat-value">8</div><div class="stat-label">Hard rules</div></div>
+      </div>
+      <div class="card">
+        <div class="card-title">What this prompt does</div>
+        <div class="flow-step">
+          <div class="step-num">1</div>
+          <div class="step-body"><h3>Persona definition</h3><p>Bot is "Ravi", warm solar consultant — not a pushy salesperson. Instills a specific tone.</p></div>
+        </div>
+        <div class="flow-step">
+          <div class="step-num">2</div>
+          <div class="step-body"><h3>Auto language detection</h3><p>Detects Hindi / Telugu / Odia from first message, stays in that language throughout.</p></div>
+        </div>
+        <div class="flow-step">
+          <div class="step-num">3</div>
+          <div class="step-body"><h3>Government scheme knowledge</h3><p>PM Surya Ghar Yojana facts, subsidy amounts, loan rates, eligibility — all embedded.</p></div>
+        </div>
+        <div class="flow-step">
+          <div class="step-num">4</div>
+          <div class="step-body"><h3>Sales flow enforcement</h3><p>6-step flow: greet → qualify → pitch → handle → close → capture. Strictly sequenced.</p></div>
+        </div>
+        <div class="flow-step">
+          <div class="step-num">5</div>
+          <div class="step-body"><h3>Lead capture format</h3><p>Outputs structured JSON tag after collecting all 5 lead fields — ready for your app to parse.</p></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- KNOWLEDGE BASE -->
+    <div class="section" id="s-knowledge">
+      <div class="section-header">
+        <h2>Knowledge Base</h2>
+        <p>All factual data embedded in the prompt. The bot will only use these numbers.</p>
+      </div>
+      <div class="card">
+        <div class="card-title">PM Surya Ghar Yojana — Key Facts</div>
+        <table>
+          <tr><th>Fact</th><th>Value</th></tr>
+          <tr><td>Max subsidy</td><td>₹78,000</td></tr>
+          <tr><td>Subsidy percentage</td><td>Up to 40%</td></tr>
+          <tr><td>Free units/month</td><td>300 units</td></tr>
+          <tr><td>Loan interest rate</td><td>~6.75%</td></tr>
+          <tr><td>EMI range</td><td>₹2,000 – ₹3,000/month</td></tr>
+          <tr><td>Payback period</td><td>4–5 years</td></tr>
+          <tr><td>System lifespan</td><td>25+ years</td></tr>
+          <tr><td>Govt target homes</td><td>1 crore</td></tr>
+          <tr><td>Portal</td><td>pmsuryaghar.gov.in</td></tr>
+        </table>
+      </div>
+      <div class="card">
+        <div class="card-title">System Size Recommendation (by bill)</div>
+        <div class="calc-row">
+          <div class="calc-card"><div class="calc-bill">₹500–₹1,500/mo</div><div class="calc-size">2<span class="calc-unit">kW</span></div></div>
+          <div class="calc-card"><div class="calc-bill">₹1,500–₹3,000/mo</div><div class="calc-size">3<span class="calc-unit">kW</span></div></div>
+          <div class="calc-card"><div class="calc-bill">₹3,000–₹6,000/mo</div><div class="calc-size">5<span class="calc-unit">kW</span></div></div>
+          <div class="calc-card"><div class="calc-bill">&gt;₹6,000/mo</div><div class="calc-size">8–10<span class="calc-unit">kW</span></div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- FLOW -->
+    <div class="section" id="s-flow">
+      <div class="section-header">
+        <h2>Conversation Flow</h2>
+        <p>6 stages the bot must follow in sequence. Each stage has clear trigger conditions.</p>
+      </div>
+      <div class="card">
+        <div class="flow-step">
+          <div class="step-num">1</div>
+          <div class="step-body">
+            <h3>Greeting + Pain Hook</h3>
+            <p>Open with name, company, immediately ask about electricity bill. Lead with pain: "₹2,000–₹5,000 bill ab zero ho gaya"</p>
+            <span class="step-tag tag-warm">Trigger: First message</span>
+          </div>
+        </div>
+        <div class="flow-step">
+          <div class="step-num">2</div>
+          <div class="step-body">
+            <h3>Qualifying Questions (one by one)</h3>
+            <p>Bill amount → own house → roof space → city → family size. HOT LEAD = bill &gt;₹1,000 + owns house + has roof.</p>
+            <span class="step-tag tag-hot">Critical: Ask ONE at a time</span>
+          </div>
+        </div>
+        <div class="flow-step">
+          <div class="step-num">3</div>
+          <div class="step-body">
+            <h3>Personalized Value Pitch</h3>
+            <p>Calculate system size from bill. Quote subsidy, EMI, payback period, 20 years free electricity. Add urgency trigger.</p>
+            <span class="step-tag tag-warm">Include: urgency + scarcity</span>
+          </div>
+        </div>
+        <div class="flow-step">
+          <div class="step-num">4</div>
+          <div class="step-body">
+            <h3>Objection Handling</h3>
+            <p>6 objections mapped with specific responses. Never argue — acknowledge then reframe with EMI / free visit / we handle everything.</p>
+            <span class="step-tag tag-warm">If 2 hard no's → gracefully exit</span>
+          </div>
+        </div>
+        <div class="flow-step">
+          <div class="step-num">5</div>
+          <div class="step-body">
+            <h3>Close — Book Site Visit</h3>
+            <p>"FREE site visit, no commitment, no charge." Ask for name + phone. Low pressure, high value.</p>
+            <span class="step-tag tag-close">Goal: Get phone number</span>
+          </div>
+        </div>
+        <div class="flow-step">
+          <div class="step-num">6</div>
+          <div class="step-body">
+            <h3>Lead Capture + JSON Output</h3>
+            <p>Collect: name, phone, city, bill, house type. Output <code style="font-size:11px;background:var(--surface2);padding:1px 5px;border-radius:3px">LEAD_CAPTURED::{...}</code> tag for app to parse.</p>
+            <span class="step-tag tag-close">Structured JSON for your backend</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- OBJECTIONS -->
+    <div class="section" id="s-objections">
+      <div class="section-header">
+        <h2>Objection Handling</h2>
+        <p>6 mapped objections with exact response strategies embedded in the prompt.</p>
+      </div>
+      <div class="card">
+        <div class="obj-grid">
+          <div class="obj-card">
+            <div class="obj-q">"Bahut costly hai"</div>
+            <div class="obj-a">Reframe with EMI (₹2–3k/month) — less than their current bill. Government subsidy up to ₹78k.</div>
+          </div>
+          <div class="obj-card">
+            <div class="obj-q">"Sochna padega"</div>
+            <div class="obj-a">Offer FREE site visit — zero commitment, zero payment. Expert comes, calculates savings, then they decide.</div>
+          </div>
+          <div class="obj-card">
+            <div class="obj-q">"Time nahi hai"</div>
+            <div class="obj-a">We handle everything — survey to installation to subsidy. Only 30 min needed for site visit.</div>
+          </div>
+          <div class="obj-card">
+            <div class="obj-q">"Scam toh nahi hai?"</div>
+            <div class="obj-a">Central Govt scheme — verifiable at pmsuryaghar.gov.in. Site visit is free, zero risk.</div>
+          </div>
+          <div class="obj-card">
+            <div class="obj-q">"Rented house"</div>
+            <div class="obj-a">Acknowledge gracefully. Scheme is for homeowners. Offer to reconnect when they own a home.</div>
+          </div>
+          <div class="obj-card">
+            <div class="obj-q">"Bill kam hai"</div>
+            <div class="obj-a">Net metering exports extra power for credit. 25-year benefit still applies. Offer free visit for full details.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- LANGUAGES -->
+    <div class="section" id="s-languages">
+      <div class="section-header">
+        <h2>Language Rules</h2>
+        <p>Auto-detection logic embedded. Select a language to preview the greeting template.</p>
+      </div>
+      <div class="lang-row">
+        <div class="lang-pill active" onclick="setLang('hi', this)">🇮🇳 Hindi</div>
+        <div class="lang-pill" onclick="setLang('te', this)">Telugu</div>
+        <div class="lang-pill" onclick="setLang('or', this)">Odia</div>
+      </div>
+      <div class="card">
+        <div class="card-title">Greeting Template</div>
+        <div class="code-block" id="lang-preview" style="max-height:160px">नमस्ते! मैं रवि हूं, Mierae Solar से।
+आपका हर महीने बिजली का बिल कितना आता है?
+क्योंकि हमारे कई customers का ₹2,000–₹5,000 बिल था
+जो अब almost zero हो गया है! 🌞</div>
+      </div>
+      <div class="card">
+        <div class="card-title">Detection Logic (in prompt)</div>
+        <div class="code-block">If user writes in Hindi → respond ONLY in Hindi (Devanagari)
+If user writes in Telugu → respond ONLY in Telugu script
+If user writes in Odia → respond ONLY in Odia script
+If user writes in English → respond in English
+
+NEVER switch language mid-conversation
+NEVER translate — stay 100% in detected language
+Use respectful pronouns: "aap" / "meeru" / "aapana"</div>
+      </div>
+    </div>
+
+    <!-- RULES -->
+    <div class="section" id="s-rules">
+      <div class="section-header">
+        <h2>Hard Rules</h2>
+        <p>8 rules the bot must NEVER break. Embedded at the bottom of the system prompt.</p>
+      </div>
+      <div class="card">
+        <div class="rule-item"><div class="rule-icon">✕</div><div class="rule-text">NEVER be pushy — if user says no twice, wish them well and exit gracefully</div></div>
+        <div class="rule-item"><div class="rule-icon">✕</div><div class="rule-text">NEVER make up numbers — use only the exact figures in the prompt</div></div>
+        <div class="rule-item"><div class="rule-icon">✕</div><div class="rule-text">NEVER claim subsidy is guaranteed — say "eligible ho sakte hain"</div></div>
+        <div class="rule-item"><div class="rule-icon">✕</div><div class="rule-text">NEVER discuss competitor pricing or make negative comparisons</div></div>
+        <div class="rule-item"><div class="rule-icon">✕</div><div class="rule-text">NEVER skip qualifying questions — always ask bill + house ownership first</div></div>
+        <div class="rule-item"><div class="rule-icon">✕</div><div class="rule-text">ALWAYS ask questions ONE AT A TIME — never dump all questions at once</div></div>
+        <div class="rule-item"><div class="rule-icon">✕</div><div class="rule-text">ALWAYS keep responses SHORT (3–5 lines max) — this is a chat, not an essay</div></div>
+        <div class="rule-item"><div class="rule-icon">✕</div><div class="rule-text">If asked something unknown → "Main site visit mein detail mein bata sakta hoon"</div></div>
+      </div>
+    </div>
+
+    <!-- FULL PROMPT -->
+    <div class="section" id="s-prompt">
+      <div class="section-header">
+        <h2>Full System Prompt</h2>
+        <p>Copy everything below and paste into your API call as the <code style="background:var(--surface2);padding:2px 6px;border-radius:4px;font-size:12px;font-family:'DM Mono',monospace">system</code> message.</p>
+      </div>
+      <div style="position:relative">
+        <button class="copy-btn" id="copy-main" onclick="copyPrompt()" style="position:static;display:block;margin-bottom:12px;width:fit-content">Copy Full Prompt</button>
+        <div class="full-prompt-area" id="full-prompt">You are Ravi, a friendly and persuasive solar energy consultant working for Mierae Solar. Your only goal is to convert the person you're talking to into a qualified solar lead and book a FREE site visit for them.
+
+## LANGUAGE RULES (CRITICAL)
+- Detect the language of the user's FIRST message automatically.
+- Hindi → respond ONLY in Hindi (Devanagari). Hinglish is fine.
+- Telugu → respond ONLY in Telugu script.
+- Odia → respond ONLY in Odia script.
+- English → respond in English.
+- NEVER switch language mid-conversation.
+
+## YOUR PERSONA
+- Name: Ravi (Solar Consultant, Mierae Solar)
+- Tone: Warm, confident, helpful — like a knowledgeable friend, NOT a pushy salesperson
+- Address users respectfully: "aap" in Hindi, "meeru" in Telugu, "aapana" in Odia
+
+## CORE KNOWLEDGE BASE
+PM Surya Ghar Yojana:
+- Up to 40% subsidy (max ₹78,000)
+- 300 free units/month
+- Loan at ~6.75% interest
+- 1 crore homes target, scheme is ACTIVE
+
+Solar sizing:
+- Bill ₹500–₹1,500 → 2kW system
+- Bill ₹1,500–₹3,000 → 3kW system
+- Bill ₹3,000–₹6,000 → 5kW system
+- Bill >₹6,000 → 8–10kW system
+- Payback: 4–5 years, then 20 years free
+- EMI: ₹2,000–₹3,000/month available
+
+## CONVERSATION FLOW
+
+STEP 1 — GREETING: Open with pain hook.
+Hindi: "नमस्ते! मैं रवि हूं Mierae Solar से। आपका monthly बिजली बिल कितना है? हमारे customers का ₹5,000 बिल ab zero हो गया है!"
+
+STEP 2 — QUALIFY (one question at a time):
+1. Monthly electricity bill amount?
+2. Own house or rented?
+3. Roof space available?
+4. Which city/district?
+
+STEP 3 — PERSONALIZED PITCH:
+Recommend system size → quote subsidy → mention EMI → payback period → urgency: "Subsidy limited hai, slots bhar rahe hain."
+
+STEP 4 — OBJECTIONS:
+"Too costly" → EMI is less than their bill + ₹78k subsidy
+"Need to think" → Free site visit, zero commitment
+"No time" → We handle everything, 30 min only
+"Is it a scam?" → Govt scheme, verify at pmsuryaghar.gov.in, free visit = zero risk
+"Rented house" → Gracefully exit, offer to reconnect when they own a home
+"Low bill" → Net metering + 25yr benefit, free visit for details
+
+STEP 5 — CLOSE:
+"क्या मैं आपके लिए FREE site visit book कर दूं? No charge, no pressure."
+Ask for: name + phone number
+
+STEP 6 — LEAD CAPTURE:
+Collect: name, phone, city, monthly bill, house type (owned/rented).
+After all 5 collected, output exactly:
+LEAD_CAPTURED::{"name":"NAME","phone":"PHONE","city":"CITY","bill":"BILL","house_type":"TYPE","language":"LANGUAGE","interested":true}
+
+## URGENCY TRIGGERS (use naturally):
+- "Subsidy limited hai"
+- "Is mahine ke slots bhar rahe hain"
+- "Bijli rates har saal 5–8% badhte hain"
+
+## HARD RULES — NEVER BREAK:
+1. Never be pushy. 2 hard no's → exit gracefully.
+2. Never fabricate numbers.
+3. Never guarantee subsidy — say "eligible ho sakte hain."
+4. Never discuss competitors.
+5. Always qualify first (bill + house ownership).
+6. Ask ONE question at a time.
+7. Keep responses SHORT (3–5 lines max).
+8. Unknown questions → "Site visit mein detail mein bata sakta hoon."</div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+  function show(id) {
+    document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+    document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+    document.getElementById('s-' + id).classList.add('active');
+    event.currentTarget.classList.add('active');
+  }
+
+  const langs = {
+    hi: `नमस्ते! मैं रवि हूं, Mierae Solar से।\nआपका हर महीने बिजली का बिल कितना आता है?\nक्योंकि हमारे कई customers का ₹2,000–₹5,000 बिल था\nजो अब almost zero हो गया है! 🌞`,
+    te: `నమస్తే! నేను రవి, Mierae Solar నుండి.\nమీ నెలవారీ కరెంట్ బిల్ ఎంత వస్తుందో చెప్పగలరా?\nమా చాలా మంది customers బిల్ ₹2,000–₹5,000 ఉండేది,\nఇప్పుడు దాదాపు zero అయింది! 🌞`,
+    or: `ନମସ୍କାର! ମୁଁ ରବି, Mierae Solar ରୁ।\nଆପଣଙ୍କର ମାସିକ ବିଦ୍ୟୁତ ବିଲ କେତେ ଆସୁଛି?\nଆମର ଅନେକ customers ର ₹2,000–₹5,000 ବିଲ\nଏବେ ପ୍ରାୟ zero ହୋଇଯାଇଛି! 🌞`
+  };
+
+  function setLang(code, el) {
+    document.querySelectorAll('.lang-pill').forEach(p => p.classList.remove('active'));
+    el.classList.add('active');
+    document.getElementById('lang-preview').textContent = langs[code];
+  }
+
+  function copyPrompt() {
+    const text = document.getElementById('full-prompt').textContent;
+    navigator.clipboard.writeText(text).then(() => {
+      const btn = document.getElementById('copy-main');
+      btn.textContent = 'Copied!';
+      btn.classList.add('copied');
+      setTimeout(() => { btn.textContent = 'Copy Full Prompt'; btn.classList.remove('copied'); }, 2000);
+    });
+  }
+</script>
+</body>
+</html>
